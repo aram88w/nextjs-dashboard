@@ -4,8 +4,8 @@ import {
   DocumentDuplicateIcon,
 } from '@heroicons/react/24/outline';
 
-// Map of links to display in the side navigation.
-// Depending on the size of the application, this would be stored in a database.
+// 사이드 내비게이션에 표시할 링크들의 맵입니다.
+// 애플리케이션의 규모에 따라, 이 정보는 데이터베이스에 저장될 수도 있습니다.
 const links = [
   { name: 'Home', href: '/dashboard', icon: HomeIcon },
   {

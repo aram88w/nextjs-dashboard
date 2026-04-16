@@ -13,15 +13,15 @@ const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
 export async function fetchRevenue() {
   try {
-    // Artificially delay a response for demo purposes.
-    // Don't do this in production :)
+    // 데모 목적을 위해 응답을 인위적으로 지연시킵니다.
+    // 실제 운영 환경에서는 이렇게 하지 마세요 :)
 
-    // console.log('Fetching revenue data...');
+    // console.log('수입 데이터 불러오는 중...');
     // await new Promise((resolve) => setTimeout(resolve, 3000));
 
     const data = await sql<Revenue[]>`SELECT * FROM revenue`;
 
-    // console.log('Data fetch completed after 3 seconds.');
+    // console.log('3초 후 데이터 페칭 완료.');
 
     return data;
   } catch (error) {
@@ -52,9 +52,9 @@ export async function fetchLatestInvoices() {
 
 export async function fetchCardData() {
   try {
-    // You can probably combine these into a single SQL query
-    // However, we are intentionally splitting them to demonstrate
-    // how to initialize multiple queries in parallel with JS.
+    // 이 쿼리들을 하나의 SQL 쿼리로 합칠 수도 있습니다.
+    // 하지만 자바스크립트로 여러 쿼리를 병렬로 초기화하는 방법을 
+    // 보여주기 위해 의도적으로 분리했습니다.
     const invoiceCountPromise = sql`SELECT COUNT(*) FROM invoices`;
     const customerCountPromise = sql`SELECT COUNT(*) FROM customers`;
     const invoiceStatusPromise = sql`SELECT
@@ -156,7 +156,7 @@ export async function fetchInvoiceById(id: string) {
 
     const invoice = data.map((invoice) => ({
       ...invoice,
-      // Convert amount from cents to dollars
+      // 금액을 센트(cents)에서 달러(dollars) 단위로 변환합니다.
       amount: invoice.amount / 100,
     }));
 

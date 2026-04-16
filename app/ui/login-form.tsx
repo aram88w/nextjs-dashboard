@@ -59,7 +59,7 @@ export default function LoginForm() {
           Log in <ArrowRightIcon className="ml-auto h-5 w-5 text-gray-50" />
         </Button>
         <div className="flex h-8 items-end space-x-1">
-          {/* Add form errors here */}
+          {/* 여기에 폼 에러 메시지를 추가하세요 */}
         </div>
       </div>
     </form>
