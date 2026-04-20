@@ -16,12 +16,12 @@ export async function fetchRevenue() {
     // 데모 목적을 위해 응답을 인위적으로 지연시킵니다.
     // 실제 운영 환경에서는 이렇게 하지 마세요 :)
 
-    // console.log('수입 데이터 불러오는 중...');
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
+    console.log('수입 데이터 불러오는 중...');
+    await new Promise((resolve) => setTimeout(resolve, 3000));
 
     const data = await sql<Revenue[]>`SELECT * FROM revenue`;
 
-    // console.log('3초 후 데이터 페칭 완료.');
+    console.log('3초 후 데이터 페칭 완료.');
 
     return data;
   } catch (error) {
@@ -160,6 +160,7 @@ export async function fetchInvoiceById(id: string) {
       amount: invoice.amount / 100,
     }));
 
+    console.log(invoice);
     return invoice[0];
   } catch (error) {
     console.error('Database Error:', error);
